@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>Photos</title>
+</head>
+<body>
+
+        <h2>Select the section</h2>
+    <div class="Buttons">  
+        <button onclick="filterGallery('all')" class="m-bottom">All</button>
+        <button onclick="filterGallery('room')" class="m-bottom">Rooms</button>
+        <button onclick="filterGallery('bathroom')" class="m-bottom">Bathrooms</button>
+        <button onclick="filterGallery('kitchen')" class="m-bottom">kitchen</button>
+        <button onclick="filterGallery('gym')" class="m-bottom">gym</button>
+        <button onclick="filterGallery('facilities')" class="m-bottom">Buildings and facilities</button>
+        <button onclick="filterGallery('pool')" class="m-bottom">pool</button>
+    </div>
+  <div class="gallery">
+    <img src="../images/room1.webp" class="gallery-item room" onclick="openLightbox(0)">
+    <img src="../images/room2.avif" class="gallery-item room" onclick="openLightbox(1)">
+    <img src="../images/room3.avif" class="gallery-item room" onclick="openLightbox(2)">
+    <img src="../images/room4.avif" class="gallery-item room" onclick="openLightbox(3)">
+    <img src="../images/room5.avif" class="gallery-item room" onclick="openLightbox(4)">
+    <img src="../images/room01.avif" class="gallery-item room" onclick="openLightbox(5)">
+    <img src="../images/room02.avif" class="gallery-item room" onclick="openLightbox(6)">
+    <img src="../images/room03.avif" class="gallery-item room" onclick="openLightbox(7)">
+    <img src="../images/room04.avif" class="gallery-item room" onclick="openLightbox(8)">
+    <img src="../images/room05.webp" class="gallery-item room" onclick="openLightbox(9)">
+    <img src="../images/Three beds1.avif" class="gallery-item room" onclick="openLightbox(10)">
+    <img src="../images/Bathrooms1.jpeg" class="gallery-item bathroom" onclick="openLightbox(11)">
+    <img src="../images/Bathrooms2.avif" class="gallery-item bathroom" onclick="openLightbox(12)">
+    <img src="../images/Bathrooms3.avif" class="gallery-item bathroom" onclick="openLightbox(13)">
+    <img src="../images/Bathrooms4.avif" class="gallery-item bathroom" onclick="openLightbox(14)">
+    <img src="../images/Bathrooms5.avif" class="gallery-item bathroom" onclick="openLightbox(15)">
+    <img src="../images/Restaurants1.avif" class="gallery-item kitchen" onclick="openLightbox(13)">
+    <img src="../images/Restaurants2.avif" class="gallery-item kitchen" onclick="openLightbox(14)">
+    <img src="../images/Restaurants3.webp" class="gallery-item kitchen" onclick="openLightbox(15)">
+    <img src="../images/Clubs1.avif" class="gallery-item gym" onclick="openLightbox(16)">
+    <img src="../images/Clubs2.avif" class="gallery-item gym" onclick="openLightbox(17)">
+    <img src="../images/Buildings and facilities1.webp" class="gallery-item facilities" onclick="openLightbox(18)">
+    <img src="../images/Buildings and facilities2.avif" class="gallery-item facilities" onclick="openLightbox(19)">
+    <img src="../images/Buildings and facilities3.avif" class="gallery-item facilities" onclick="openLightbox(20)">
+    <img src="../images/Buildings and facilities4.avif" class="gallery-item facilities" onclick="openLightbox(21)">
+    <img src="../images/Swimming pools1.avif" class="gallery-item pool" onclick="openLightbox(22)">
+    <img src="../images/Swimming pools2.avif" class="gallery-item pool" onclick="openLightbox(23)">  
+    
+  </div>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="lightbox">
+    <span onclick="closeLightbox()" class="close">&times;</span>
+    <img id="lightbox-img">
+    
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+
+<style>
+body {
+  font-family: Arial;
+  text-align: center;
+}
+img {
+  object-fit: cover;
+  transform-style: preserve-3d;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: transform 0.5s ease;
+}
+img:hover{
+  transform: rotateX(5deg) rotateY(5deg) scale(1.05);
+} 
+.Buttons {
+    margin-top: 20px;
+    border-bottom: 1px solid #ccc;
+    padding: 20px;
+
+}
+
+.m-bottom {
+    flex: 1;
+    text-align: center;
+    padding: 10px;
+    cursor: pointer;
+    border-radius: 30px;
+    background-color: #0077b6;
+    border: 2px solid #fff;
+    color: #fff;
+}
+.m-bottom:hover {
+  background-color: #fff;
+  border: 2px solid #0077b6;
+  color: #0077b6;
+}
+
+h2{
+  color: #0077b6;
+}
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  padding: 20px;
+}
+
+.gallery-item {
+  width: 150px;
+  height: 100px;
+  object-fit: cover;
+  cursor: pointer;
+}
+
+.lightbox {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.8);
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.lightbox img {
+  width: 100%;
+  overflow: hidden;
+}
+
+</style>
+
+
+<script>
+    let currentIndex = 0;
+const images = Array.from(document.querySelectorAll('.gallery-item'));
+
+function openLightbox(index) {
+  currentIndex = index;
+  document.getElementById('lightbox-img').src = images[index].src;
+  document.getElementById('lightbox').style.display = 'flex';
+  document.getElementById('lightbox-img').onclick = nextImage;
+}
+
+function closeLightbox() {
+  document.getElementById('lightbox').style.display = 'none';
+}
+
+function nextImage() {
+  currentIndex = (currentIndex + 1) % images.length;
+  document.getElementById('lightbox-img').src = images[currentIndex].src;
+}
+
+function prevImage() {
+  currentIndex = (currentIndex - 1 + images.length) % images.length;
+  document.getElementById('lightbox-img').src = images[currentIndex].src;
+}
+
+function filterGallery(category) {
+  images.forEach(img => {
+    if (category === 'all' || img.classList.contains(category)) {
+      img.style.display = 'inline-block';
+    } else {
+      img.style.display = 'none';
+    }
+  });
+}
+</script>
